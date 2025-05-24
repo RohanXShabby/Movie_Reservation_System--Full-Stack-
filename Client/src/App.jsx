@@ -15,6 +15,7 @@ import EnterOTP from "./pages/EnterOTP.jsx";
 import PasswordReset from "./pages/PasswordReset.jsx";
 import AdminPanel from "./pages/AdminPanel.jsx";
 import MoviesBookingPage from "./pages/MoviesBookingPage.jsx";
+import TicketBookingPage from "./pages/TicketBookingPage.jsx";
 
 function App() {
   const router = createBrowserRouter([
@@ -27,6 +28,7 @@ function App() {
         { path: "/account", element: <AccountPage /> },
         { path: "/movies", element: <MoviesPage /> },
         { path: "/movies/:id", element: <MoviesBookingPage /> },
+        { path: "/movies/book-tickets/:id", element: <TicketBookingPage /> },
         { path: "/tickets", element: <TicketPage /> },
         { path: "/tickets", element: <TicketPage /> },
         { path: "/admin", element: <AdminPanel /> },

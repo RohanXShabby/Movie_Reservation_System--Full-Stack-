@@ -1,6 +1,7 @@
 import axiosInstance from "../Services/axiosInstance"
 import { useParams } from "react-router-dom"
 import { useState, useEffect } from "react"
+import { Link } from "react-router-dom"
 
 const MoviesBookingPage = () => {
     const { id } = useParams()
@@ -22,12 +23,12 @@ const MoviesBookingPage = () => {
     return (
         <div className="px-24">
             <div className="flex justify-between  py-20 flex-wrap">
-                <div className="h-auto  w-[30%]">
-                    <img className="h-auto w-auto object-center object-cover " src={moviesDetails.posterUrl} alt={moviesDetails.title} />
+                <div className="h-auto   w-[30%]">
+                    <img className="h-auto w-full object-center object-cover " src={moviesDetails.posterUrl} alt={moviesDetails.title} />
                 </div>
-                <div className="w-[70%] px-24 flex flex-col gap-4">
+                <div className="w-[70%] px-24 flex flex-col gap-4 justify-center">
                     <h1 className="text-4xl font-bold pointer-events-none">{moviesDetails.title}</h1>
-                    <div>
+                    <div className="flex gap-4">
                         {moviesDetails.language?.map((e, i) => {
                             return <span className="border-2 border-dark-accent text-lg px-4 py-2 rounded-xl pointer-events-none " key={i} >
                                 {e}
@@ -52,8 +53,8 @@ const MoviesBookingPage = () => {
                     <div className="w-[50%] text-md text-dark-text">
                         {moviesDetails.description}
                     </div>
-                    <div>
-                        <button className="font-semibold text-2xl bg-dark-accent px-4 py-2 rounded-lg text-dark-primary cursor-pointer mt-14">Book Ticket</button>
+                    <div className="mt-24">
+                        <Link to={`/movies/book-tickets/${id}`} className="font-bold text-2xl bg-dark-accent px-4 py-2 rounded-lg text-dark-primary cursor-pointer ">Book Ticket</Link>
                     </div>
 
                 </div>
