@@ -9,7 +9,6 @@ const ErrorPage = () => {
             <div className='font-bold text-5xl flex items-center gap-4 justify-center'>
                 <span className='text-dark-accent'>404</span> Page Not Found...!
             </div>
-            
             <Footer />
         </div>
     )
