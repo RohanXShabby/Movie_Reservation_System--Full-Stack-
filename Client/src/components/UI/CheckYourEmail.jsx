@@ -1,5 +1,3 @@
-import React from 'react'
-
 const CheckYourEmail = () => {
     const handleClick = () => {
         window.open('https://mail.google.com');

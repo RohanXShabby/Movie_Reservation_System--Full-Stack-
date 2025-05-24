@@ -1,5 +1,3 @@
-import React from 'react'
-
 const Screns = [{
     "_id": "1",
     "name": "PVR Icon Cinemas",
