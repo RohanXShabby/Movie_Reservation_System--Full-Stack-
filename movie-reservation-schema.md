@@ -71,7 +71,8 @@
   "language": "English",
   "price": {
     "normal": 200,
-    "premium": 300
+    "premium": 300,
+    "launge":500
   },
   "createdAt": "ISODate",
   "updatedAt": "ISODate"
