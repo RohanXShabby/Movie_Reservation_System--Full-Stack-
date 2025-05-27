@@ -15,7 +15,7 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    isVerified: {     
+    isVerified: {
         type: Boolean,
         default: false
     },
@@ -26,6 +26,10 @@ const userSchema = new mongoose.Schema({
     otp: {
         type: String,
         default: null
+    },
+    isAdmin: {
+        type: String,
+        default: false
     }
 }, { timestamps: true });
 

@@ -1,4 +1,4 @@
-import { movieModel } from '../Models/addMovieModel.js'
+import { movieModel } from '../Models/movie.model.js'
 
 export const addMovieController = async (request, response, next) => {
         console.log(request.body);

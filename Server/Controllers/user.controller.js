@@ -7,7 +7,7 @@ import { randomBytes } from "crypto";
 import { optTemplate } from "../Templates/otpTemplates.js";
 import env from "dotenv";
 import jwt from 'jsonwebtoken'
-import { movieModel } from '../Models/addMovieModel.js'
+import { movieModel } from '../Models/movie.model.js'
 
 env.config();
 
