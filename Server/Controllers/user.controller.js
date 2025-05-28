@@ -12,7 +12,15 @@ import { movieModel } from '../Models/movie.model.js'
 env.config();
 
 export const initialController = async (request, response, next) => {
-    response.status(200).send({ message: "User Authorized", userDetails: request.user });
+    const { email } = request.user
+    const user = await User.findOne({ email });
+
+    if (!user) {
+        throw new customError("User not found", 404);
+    }
+    const { password: _, ...userWithoutPassword } = user._doc;
+
+    response.status(200).send({ message: "User Authorized", userDetails: userWithoutPassword });
 };
 
 export const registerController = async (request, response, next) => {
@@ -62,10 +70,10 @@ export const verifyEmailController = async (request, response) => {
 };
 
 export const userLoginController = async (request, response) => {
-    const { email, password } = await request.body;
+    const { email, password } = request.body;
 
-    if ((!email, !password)) {
-        throw new customError("Please fill all the Feild", 400);
+    if (!email || !password) {
+        throw new customError("Please fill all the fields", 400);
     }
 
     const user = await User.findOne({ email });
@@ -75,29 +83,28 @@ export const userLoginController = async (request, response) => {
     }
 
     if (!user.isVerified) {
-        throw new customError("Please Verify you Email before login", 400);
+        throw new customError("Please verify your email before login", 400);
     }
 
     const passwordMatched = await bcrypt.compare(password, user.password);
 
     if (!passwordMatched) {
-        throw new customError("Wrong password try again", 400);
-    } const data = { id: user._id, name: user.name, email: user.email }
+        throw new customError("Wrong password, try again", 400);
+    }
 
-    const token = jwt.sign(data, process.env.JWT_SECRET, { expiresIn: "10d" })
+    const data = { id: user._id, name: user.name, email: user.email };
 
-    // Set the Authorization header with Bearer token
+    const token = jwt.sign(data, process.env.JWT_SECRET, { expiresIn: "10d" });
+
     response.set('Access-Control-Expose-Headers', 'Authorization');
     response.set('Authorization', `Bearer ${token}`);
 
-    // Send the token in the response body as well
+    const { password: _, ...userWithoutPassword } = user._doc;
+
     response.status(200).json({
-        message: "User logged In successfully",
-        token: token,
-        user: {
-            name: user.name,
-            email: user.email
-        }
+        message: "User logged in successfully",
+        token,
+        user: userWithoutPassword,
     });
 };
 

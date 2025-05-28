@@ -9,30 +9,30 @@ export const AuthProvider = ({ children }) => {
     const [isLoggedIn, setIsLoggedIn] = useState(() => {
         return !!localStorage.getItem('token')
     });
-    const [userName, setUserName] = useState('');
+    const [user, setUser] = useState({});
 
     const Auth = async () => {
         try {
             const token = localStorage.getItem('token');
             if (!token) {
                 setIsLoggedIn(false);
-                setUserName('');
+                setUser({});
                 return;
             }
 
             const res = await axiosInstance.get('/');
             if (res.status === 200 && res.data.userDetails) {
-                setUserName(res.data.userDetails.name);
+                setUser(res.data.userDetails);
                 setIsLoggedIn(true);
             } else {
-                setUserName('');
+                setUser({});
                 setIsLoggedIn(false);
                 localStorage.removeItem('token');
             }
         } catch (error) {
             console.error('Auth Error:', error);
             setIsLoggedIn(false);
-            setUserName('');
+            setUser({});
             localStorage.removeItem('token');
         }
     };
@@ -41,7 +41,7 @@ export const AuthProvider = ({ children }) => {
         localStorage.removeItem('token');
         delete axios.defaults.headers.common['Authorization'];
         setIsLoggedIn(false);
-        setUserName('');
+        setUser({});
     };
 
     // Check auth status periodically and on focus
@@ -66,7 +66,7 @@ export const AuthProvider = ({ children }) => {
     return (
         <AuthContext.Provider value={{
             isLoggedIn,
-            userName,
+            user,
             refreshAuth: Auth,
             logout
         }}>

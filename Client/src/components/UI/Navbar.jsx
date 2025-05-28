@@ -3,13 +3,17 @@ import { FaUserCircle } from "react-icons/fa";
 import { useAuth } from "../../context/AuthContext.jsx";
 
 const Navbar = () => {
-  const { isLoggedIn, userName } = useAuth();
+  const { isLoggedIn, user } = useAuth();
+  // Defensive: Only treat as admin if isLoggedIn and user?.isAdmin === true
+  const isAdmin = Boolean(isLoggedIn && user && user.isAdmin === true);
 
   const navlinks = [
     { path: "/", name: "Home" },
     { path: "movies", name: "Movies" },
     { path: "tickets", name: "Tickets" },
+    ...(isAdmin ? [{ path: "admin", name: "Admin Dashboard" }] : [])
   ];
+
 
   return (
     <div className='flex border-b-dark-secondary border-b-2 items-center justify-between px-primary py-2'>
@@ -42,7 +46,7 @@ const Navbar = () => {
       <div className='text-xl flex items-center gap-4 font-semibold'>
         {isLoggedIn ? (
           <NavLink to='account' className='flex items-center gap-2 text-xl'>
-            <FaUserCircle className="text-2xl" /> {userName}
+            <FaUserCircle className="text-2xl" /> {user.name}
           </NavLink>
         ) : (
           <div className='flex gap-4'>

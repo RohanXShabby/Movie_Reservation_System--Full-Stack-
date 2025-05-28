@@ -5,7 +5,6 @@ const screensSchema = new mongoose.Schema({
     name: {
         type: String,
         required: true,
-        unique: true,
     },
     totalSeats: {
         type: Number,

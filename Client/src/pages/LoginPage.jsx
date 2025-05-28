@@ -4,7 +4,7 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import axiosInstance from "../Services/axiosInstance";
 import { useAuth } from "../context/AuthContext";
 
-const LoginPage = () => {
+const LoginPage = ({ className }) => {
   const { refreshAuth } = useAuth();
 
   const navigate = useNavigate()
@@ -43,7 +43,6 @@ const LoginPage = () => {
         password: formData.password
       });
 
-      console.log('Login response:', response.data); // Debug log
 
       if (response.data && response.data.token) {
         const token = response.data.token;
@@ -67,7 +66,7 @@ const LoginPage = () => {
   };
 
   return (
-    <div className='min-h-screen flex items-center justify-center bg-dark-primary text-dark-text px-4 py-10'>
+    <div className={`flex items-center justify-center bg-dark-primary text-dark-text px-4 py-10 ${className}`}>
       <div className='w-full max-w-md bg-dark-secondary rounded-xl shadow-lg p-8'>
         <h2 className='text-2xl font-bold  mb-6 text-center'>
           Login to <span className='text-dark-accent'> MovieSquare</span>

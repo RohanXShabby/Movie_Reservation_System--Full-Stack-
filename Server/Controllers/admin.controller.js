@@ -1,7 +1,6 @@
 import { movieModel } from '../Models/movie.model.js'
 
 export const addMovieController = async (request, response, next) => {
-        console.log(request.body);
         const movieDetails = request.body;
 
         const requiredFields = [
@@ -14,7 +13,7 @@ export const addMovieController = async (request, response, next) => {
                 success: false,
                 message: `Missing required fields: ${missingFields.join(", ")}`
             });
-        } console.log('Processed movie details:', movieDetails);
+        } 
         const newMovie = new movieModel(movieDetails);
         await newMovie.save();
         response.status(201).json({

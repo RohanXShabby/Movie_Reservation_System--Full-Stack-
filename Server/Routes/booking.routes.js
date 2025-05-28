@@ -4,8 +4,6 @@ import { addBookingController, getAllBookingController } from '../Controllers/bo
 
 export const bookingRoutes = Router()
 
-
-
 bookingRoutes.post('/book-movie', asyncHandler(addBookingController))
 
 bookingRoutes.post('/getBooking/:userId', asyncHandler(getAllBookingController))

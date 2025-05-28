@@ -5,9 +5,10 @@ import axiosInstance from '../Services/axiosInstance';
 import { useNavigate } from 'react-router-dom';
 
 const AccountPage = () => {
-    const { userName, logout } = useAuth();
+    const { user, logout } = useAuth();
     const [activeTab, setActiveTab] = useState('profile');
     const navigate = useNavigate();
+    { user && console.log(user) }
 
     // Mock data for demonstration (replace with actual API calls)
     const [userDetails] = useState({
@@ -47,7 +48,7 @@ const AccountPage = () => {
                             <div className="space-y-3">
                                 <div>
                                     <label className="text-gray-400">Name</label>
-                                    <p className="text-lg">{userName}</p>
+                                    <p className="text-lg">{user.name}</p>
                                 </div>
                                 <div>
                                     <label className="text-gray-400">Email</label>
@@ -121,7 +122,7 @@ const AccountPage = () => {
         <div className="min-h-screen bg-dark-primary text-dark-text p-6">
             <div className="max-w-6xl mx-auto">
                 <div className="mb-8">
-                    <h1 className="text-3xl font-bold">Welcome back, {userName}!</h1>
+                    <h1 className="text-3xl font-bold">Welcome back, {user.name}!</h1>
                     <p className="text-gray-400">Manage your account and view your booking history</p>
                 </div>
 
