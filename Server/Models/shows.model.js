@@ -1,40 +1,37 @@
 import mongoose from "mongoose";
 
-
 const showSchema = new mongoose.Schema({
     movieId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "movies",
-        unique: true,
+        required: true
     },
     screenId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "theaters",
-        required: true,
+        ref: "screens",
+        required: true
     },
     theaterId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "theaters",
-        required: true,
+        required: true
     },
     date: {
-        type: [String],
+        type: String,
         required: true
     },
     time: {
-        type: [String],
+        type: String,
         required: true
     },
     format: {
-        type: [String],
+        type: String
     },
-    seatPrice: {
-        type: [{
-            seatType: { type: String, required: true },
-            price: { type: Number, required: true }
-        }],
-        required: true
-    },
+    seatPrice: [{
+        seatType: { type: String, required: true },
+        price: { type: Number, required: true }
+    }]
 }, { timestamps: true });
+
 
 export const showModel = mongoose.model('shows', showSchema);

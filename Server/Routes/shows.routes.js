@@ -7,4 +7,5 @@ export const showRoutes = Router()
 
 
 showRoutes.post('/add-show', asyncHandler(addShowController))
+
 showRoutes.get('/get-show', asyncHandler(getAllShowController))

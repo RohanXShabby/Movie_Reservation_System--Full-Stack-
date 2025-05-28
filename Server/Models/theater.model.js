@@ -3,8 +3,7 @@ import mongoose from "mongoose";
 
 const theaterSchema = new mongoose.Schema({
     name: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "movies",
+        type: String,
         required: true,
         unique: true,
     },

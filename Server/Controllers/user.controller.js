@@ -153,7 +153,7 @@ export const passwordResetController = async (request, response) => {
 };
 
 export const getAllMovieController = async (request, response, next) => {
-    const movies = await movieModel.find()
+    const movies = await movieModel.find().sort({ createdAt: -1 })
     if (!movies) {
         throw new customError('Can,t Get Movies', 404)
     }

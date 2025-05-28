@@ -6,11 +6,10 @@ const bookingSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: "users",
         required: true,
-        unique: true,
     },
     showId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "theaters",
+        ref: "shows",
         required: true,
     },
     seats: {
@@ -18,7 +17,7 @@ const bookingSchema = new mongoose.Schema({
         required: true
     },
     totalAmount: {
-        type: String,
+        type: Number,
         required: true
     },
     isConfirmed: {

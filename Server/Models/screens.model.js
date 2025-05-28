@@ -7,13 +7,8 @@ const screensSchema = new mongoose.Schema({
         required: true,
         unique: true,
     },
-    showId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "shows",
-        required: true,
-    },
     totalSeats: {
-        type: String,
+        type: Number,
         required: true
     },
     layout: {
@@ -25,5 +20,6 @@ const screensSchema = new mongoose.Schema({
         required: true
     }
 }, { timestamps: true });
+
 
 export const screensModel = mongoose.model('screens', screensSchema);

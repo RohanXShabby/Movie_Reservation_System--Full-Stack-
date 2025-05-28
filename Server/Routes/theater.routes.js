@@ -7,4 +7,5 @@ export const theaterRoutes = Router()
 
 
 theaterRoutes.post('/add-theater', asyncHandler(addTheaterController))
+
 theaterRoutes.get('/get-theater', asyncHandler(getAllTheaterController))
