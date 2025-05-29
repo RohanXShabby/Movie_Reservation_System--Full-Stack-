@@ -1,78 +1,69 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-
-const theaters = [
-    {
-        id: 1,
-        name: "Silvercity, Parsvnath Eleganza Mall, Dehradun",
-        logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEQAUgD6ENfTgYG46D9SGmWJFhDU4si2Hz3A&s",
-        distance: "2.9 km away",
-        address: "Parsvnath Eleganza Mall, Dehradun",
-        allowsCancellation: true,
-        showtimes: [
-            { time: "12:30 PM" },
-            { time: "02:45 PM" },
-            { time: "07:15 PM" },
-            { time: "10:00 PM" },
-        ],
-    },
-    {
-        id: 2,
-        name: "PVR Pacific Mall, Main Rajpur Road, Dehradun",
-        logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwUussN5bFcnxGNsXKlZSRwVzQTGZ0dWYgYA&s",
-        distance: "5.8 km away",
-        address: "Main Rajpur Road, Dehradun",
-        allowsCancellation: true,
-        showtimes: [
-            { time: "09:50 AM" },
-            { time: "12:30 PM" },
-            { time: "10:30 PM" },
-        ],
-    },
-];
+import axiosInstance from "../../Services/axiosInstance";
 
 const SelectTheater = () => {
+    const { id } = useParams();
+    const [theaters, setTheaters] = useState([]);
     const [selected, setSelected] = useState({ theaterId: null, showIdx: null });
-    const { id } = useParams()
+
+    useEffect(() => {
+        const fetchTheater = async () => {
+            try {
+                const res = await axiosInstance(`/get-theater/${id}`);
+                setTheaters(res.data.theaters || []);
+            } catch (err) {
+                setTheaters([]);
+            }
+        };
+        fetchTheater();
+    }, [id]);
+
+    const grouped = {};
+    theaters.forEach(show => {
+        const tId = show.theaterId?._id || show.theaterId;
+        if (!grouped[tId]) {
+            grouped[tId] = {
+                theater: show.theaterId,
+                shows: []
+            };
+        }
+        grouped[tId].shows.push(show);
+    });
+    const groupedTheaters = Object.values(grouped);
+
     return (
-        <div className="px-40 py-20">
-            {theaters.map((theater) => (
-                <div key={theater.id} className="mb-8">
-                    <div className="flex items-center gap-4 mb-2">
-                        <img
-                            src={theater.logo}
-                            alt={theater.name}
-                            className="w-14 h-14 object-contain rounded-full border bg-white"
-                        />
+        <div className="px-40 py-20 flex flex-col gap-8">
+            {groupedTheaters.length === 0 && (
+                <div className="text-center text-gray-400">No theaters found for this movie.</div>
+            )}
+            {groupedTheaters.map((group, i) => (
+                <div key={group.theater?._id || i} className="mb-8">
+                    <div className="flex items-center gap-4 mb-6">
                         <div>
-                            <h3 className="font-bold text-lg leading-tight">
-                                {theater.name}
-                            </h3>
+                            <h3 className="font-bold text-lg leading-tight">{group.theater?.name}</h3>
                             <div className="text-gray-400 text-sm flex gap-2 items-center">
-                                <span>{theater.distance}</span>
+                                <span>{group.theater?.address}</span>
                                 <span className="mx-1">|</span>
-                                {theater.allowsCancellation && (
-                                    <span>Allows cancellation</span>
-                                )}
+                                <span>Allows cancellation</span>
                             </div>
                         </div>
                     </div>
                     <div className="flex flex-wrap gap-4 mt-2">
-                        {theater.showtimes.map((show, idx) => (
-                            <Link to={`/movies/book-tickets/${id}/${theater.id}/${encodeURIComponent(show.time)}`}
-                                key={idx}
+                        {group.shows.map((show, idx) => (
+                            <Link
+                                to={`/movies/book-tickets/${id}/${group.theater?._id}/${encodeURIComponent(show.time)}`}
+                                key={show._id}
                                 type="button"
-                                onClick={() => setSelected({ theaterId: theater.id, showIdx: idx })}
-                                className={`cursor-pointer px-6 py-3 rounded-xl border border-gray-300 font-semibold text-lg flex flex-col items-center min-w-[120px] shadow-sm transition
-                                    ${selected.theaterId === theater.id && selected.showIdx === idx
+                                onClick={() => setSelected({ theaterId: group.theater?._id, showIdx: idx })}
+                                className={`cursor-pointer px-6 py-1 rounded-xl font-semibold text-lg flex flex-col  items-center leading-6 min-w-[120px] shadow-sm transition
+                                    ${selected.theaterId === group.theater?._id && selected.showIdx === idx
                                         ? 'bg-dark-accent text-white'
-                                        : 'bg-white text-black hover:bg-dark-accent hover:text-white'}`}
+                                        : 'bg-dark-text text-black hover:bg-dark-accent hover:text-white'}`}
                             >
                                 <span>{show.time}</span>
-                                {show.type && (
-                                    <span className="text-xs font-normal text-gray-500 mt-1">
-                                        {show.type}
-                                    </span>
+                                {show.format && (
+                                    <span className="text-xs font-normal text-gray-500 mt-1">{show.format}</span>
                                 )}
                             </Link>
                         ))}

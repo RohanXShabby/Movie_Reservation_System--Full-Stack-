@@ -1,5 +1,6 @@
 import { theaterModel } from '../Models/theater.model.js';
 import customError from '../Utils/errorHandler.js';
+import { showModel } from '../Models/shows.model.js'
 
 export const addTheaterController = async (request, response, next) => {
     const { name, city, address, screens } = request.body;
@@ -11,7 +12,29 @@ export const addTheaterController = async (request, response, next) => {
 };
 
 
-export const getAllTheaterController = async (request, response, next) => {
-    const theaters = await theaterModel.find().populate('name').populate('screens');
-    response.status(200).json({ success: true, theaters });
+export const getTheatersByMovieId = async (req, res, next) => {
+    const { movieId } = req.params;
+
+    const theaters = await showModel
+        .find({ movieId })
+        .populate('theaterId')
+        .populate('screenId')
+        .populate('movieId');
+
+    // const uniqueTheatersMap = new Map();
+
+    // shows.forEach(show => {
+    //     const theater = show.theaterId;
+    //     if (theater && !uniqueTheatersMap.has(theater._id.toString())) {
+    //         uniqueTheatersMap.set(theater._id.toString(), theater);
+    //     }
+    // });
+
+    // const uniqueTheaters = Array.from(uniqueTheatersMap.values());
+
+    res.status(200).json({
+        success: true,
+        theaters
+    });
+
 };

@@ -31,9 +31,6 @@ export const addShowController = async (request, response, next) => {
 
 };
 
-
-
-export const getAllShowController = async (request, response, next) => {
-    const shows = await showModel.find().populate('movieId').populate('screenId').populate('theaterId');
-    response.status(200).json({ success: true, shows });
+export const getShowController = async (req, res, next) => {
+  
 };
