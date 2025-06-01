@@ -20,24 +20,40 @@ const PORT = process.env.PORT || 3001;
 server.use(cookieParser())
 
 //cors Policy
+const allowedOrigin = 'https://movie-booking-frontend-f0sgukzv8-rohan-bishts-projects-d8d867dd.vercel.app';
+
 server.use(cors({
-    origin: 'http://localhost:5173',
+    origin: allowedOrigin,
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true
-}))
+}));
+
+server.use((req, res, next) => {
+    res.setHeader("Access-Control-Allow-Origin", allowedOrigin); // Match the origin exactly
+    res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
+    res.setHeader("Access-Control-Expose-Headers", "Authorization");
+    res.setHeader("Access-Control-Allow-Credentials", "true"); // required for credentials
+    next();
+});
+
 server.use(express.json());
+
 
 (async () => {
     try {
         await DBconnect()
         server.listen(PORT, () => {
-            console.log(`Server is running on http://localhost:${PORT}`);
+            console.log(`Server is running on ${PORT}`);
         });
     } catch (error) {
         console.error('Database Connection Error', error.message)
     }
 })()
+
+server.get('/', (req, res) => {
+    res.send("server Running")
+})
 
 
 server.use('/api', router)
@@ -46,6 +62,8 @@ server.use('/api', screenRoutes)
 server.use('/api', bookingRoutes)
 server.use('/api', showRoutes)
 server.use('/api', theaterRoutes)
+
+
 
 server.use((error, request, response, next) => {
     response
