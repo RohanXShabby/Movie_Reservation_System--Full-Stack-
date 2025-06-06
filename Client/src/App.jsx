@@ -17,6 +17,7 @@ import AdminPanel from "./pages/AdminPanel.jsx";
 import MoviesBookingPage from "./pages/MoviesBookingPage.jsx";
 import TicketBookingPage from "./pages/TicketBookingPage.jsx";
 import SelectSeats from "./components/UI/SelectSeats.jsx";
+import { getAllMovie, getMovieById, getTheatersByMovie } from "./api/user.api.js";
 
 function App() {
   const router = createBrowserRouter([
@@ -25,13 +26,12 @@ function App() {
       element: <HomeLayout />,
       errorElement: <ErrorPage />,
       children: [
-        { path: "/", element: <HomePage /> },
+        { path: "/", element: <HomePage />, loader: getAllMovie },
         { path: "/account", element: <AccountPage /> },
-        { path: "/movies", element: <MoviesPage /> },
-        { path: "/movies/:id", element: <MoviesBookingPage /> },
-        { path: "/movies/book-tickets/:id", element: <TicketBookingPage /> },
-        { path: "/movies/book-tickets/:id/:theaterId/:time", element: <SelectSeats /> },
-        { path: "/tickets", element: <TicketPage /> },
+        { path: "/movies/book-tickets/:id/:theaterId/:ScreenId/:showId", element: <SelectSeats /> },
+        { path: "/movies/book-tickets/:id", element: <TicketBookingPage />, loader: getTheatersByMovie },
+        { path: "/movies/:id", element: <MoviesBookingPage />, loader: getMovieById },
+        { path: "/movies", element: <MoviesPage />, loader: getAllMovie },
         { path: "/tickets", element: <TicketPage /> },
         { path: "/admin", element: <AdminPanel /> },
         { path: "/checkmail", element: <CheckYourEmail /> },
@@ -42,14 +42,7 @@ function App() {
         { path: "/enterotp", element: <EnterOTP /> },
         { path: "/password-reset", element: <PasswordReset /> },
       ],
-    },
-    // { path: "/checkmail", element: <CheckYourEmail /> },
-    // { path: "/verifiedstatus", element: <VerifiedSuccess /> },
-    // { path: "/login", element: <LoginPage /> },
-    // { path: "/register", element: <RegisterPage /> },
-    // { path: "/emailforotp", element: <EmailforOTP /> },
-    // { path: "/enterotp", element: <EnterOTP /> },
-    // { path: "/password-reset", element: <PasswordReset /> },
+    }
   ]);
 
   return (
