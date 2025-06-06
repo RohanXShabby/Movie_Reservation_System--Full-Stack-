@@ -16,15 +16,15 @@ const AccountPage = () => {
     }); useEffect(() => {
         const fetchUserBookings = async () => {
             try {
-                console.log('Fetching bookings...'); // Debug log
+                console.log('Fetching bookings...'); 
                 const response = await axiosInstance.get('/user/bookings');
-                console.log('Bookings response:', response.data); // Debug log
+                console.log('Bookings response:', response.data); 
                 setBookings(response.data.bookings);
                 setStats({
                     totalBookings: response.data.totalBookings
                 });
             } catch (err) {
-                console.error('Booking fetch error:', err); // Debug log
+                console.error('Booking fetch error:', err); 
                 setError(err.response?.data?.message || 'Failed to fetch bookings');
             } finally {
                 setLoading(false);
