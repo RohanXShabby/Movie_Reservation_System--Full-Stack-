@@ -10,9 +10,11 @@ const MoviesBookingPage = () => {
     const [moviesDetails, setMoviesDetails] = useState({});
 
     useEffect(() => {
-        // Ensure data is set only once or when ID changes
         if (Data) {
             setMoviesDetails(Data);
+            document.title = Data.title
+            console.log(Data.title)
+
         }
     }, [id, Data]);
 
