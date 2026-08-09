@@ -1,88 +1,10 @@
-import React, { useState } from "react";
-import axios from "axios";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { FaArrowRight, FaEnvelope, FaKey } from "react-icons/fa";
 import axiosInstance from "../Services/axiosInstance";
-import { useNavigate } from "react-router-dom";
 
-const EmailforOTP = () => {
-  const [email, setEmail] = useState({
-    email: "",
-  });
-
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-
-  const handleChange = (e) => {
-    setEmail({ ...email, [e.target.name]: e.target.value });
-    setError("");
-    setSuccess("");
-  };
-
-  const navigate = useNavigate();
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!email.email) {
-      setError("Please Enter Your Email");
-      return;
-    }
-
-    try {
-      setLoading(true);
-      setError("");
-
-      const res = await axiosInstance.post("/otp", {
-        email: email.email,
-      });
-      sessionStorage.setItem("email", email.email);
-
-      setSuccess("OTP Sent Successfully");
-      navigate("/enterotp");
-    } catch (err) {
-      setError(err.response?.data?.message || "Can't Send OTP. Check Email.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className='min-h-screen flex items-center justify-center bg-dark-primary text-dark-text px-4 py-10'>
-      <div className='w-full max-w-md bg-dark-secondary rounded-xl shadow-lg p-8'>
-        <h2 className='text-2xl font-bold  mb-6 text-center'>
-          <span className='text-dark-accent'> Email</span> Verification
-        </h2>
-
-        <form onSubmit={handleSubmit} className='space-y-4'>
-          {/* Email */}
-          <div>
-            <label className='block text-dark-text mb-1'>Email</label>
-            <input
-              type='email'
-              name='email'
-              value={email.email}
-              onChange={handleChange}
-              placeholder='Enter your email'
-              className='w-full px-4 py-2 rounded-lg bg-dark-primary text-dark-text border border-dark-accent focus:outline-none focus:ring-2 focus:ring-dark-accent'
-            />
-          </div>
-
-          {/* Error/Success */}
-          {error && <p className='text-sm text-red-500'>{error}</p>}
-          {success && <p className='text-sm text-green-400'>{success}</p>}
-
-          {/* Submit */}
-          <button
-            type='submit'
-            disabled={loading}
-            className='w-full bg-[#F05454] text-dark-text font-semibold py-2 rounded-lg hover:bg-[#d94343] transition duration-300 disabled:opacity-50'
-          >
-            {loading ? "Sending OTP..." : "Send OTP"}
-          </button>
-        </form>
-      </div>
-    </div>
-  );
-};
-
-export default EmailforOTP;
+export default function EmailforOTP() {
+  const [email, setEmail] = useState(""); const [error, setError] = useState(""); const [loading, setLoading] = useState(false); const navigate = useNavigate();
+  const submit = async (event) => { event.preventDefault(); setLoading(true); setError(""); try { await axiosInstance.post("/otp", { email }); sessionStorage.setItem("email", email); navigate("/enterotp"); } catch (requestError) { setError(requestError.response?.data?.message || "We could not send a verification code. Check your email and try again."); } finally { setLoading(false); } };
+  return <main className="min-h-screen bg-dark-primary px-4 py-10 text-dark-text"><section className="mx-auto mt-8 max-w-md rounded-3xl border border-white/10 bg-dark-secondary/30 p-7 shadow-2xl sm:p-10"><div className="flex h-12 w-12 items-center justify-center rounded-xl bg-dark-accent"><FaKey /></div><p className="mt-7 text-sm font-bold uppercase tracking-[.18em] text-dark-accent">Password recovery</p><h1 className="mt-2 text-3xl font-black">Forgot your password?</h1><p className="mt-3 leading-6 text-dark-text/60">Enter your account email and we’ll send a four-digit verification code.</p><form onSubmit={submit} className="mt-8"><label className="text-sm font-semibold">Email address<div className="relative mt-2"><FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-text/45" /><input required type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" className="w-full rounded-xl border border-white/10 bg-dark-primary py-3 pl-11 pr-4 outline-none focus:border-dark-accent focus:ring-2 focus:ring-dark-accent/20" /></div></label>{error && <p role="alert" className="mt-4 rounded-xl bg-red-500/10 p-3 text-sm text-red-200">{error}</p>}<button disabled={loading} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-dark-accent py-3.5 font-bold disabled:opacity-50">{loading ? "Sending code…" : <>Send verification code <FaArrowRight /></>}</button></form><p className="mt-7 text-center text-sm text-dark-text/65">Remembered it? <Link to="/login" className="font-bold text-dark-accent hover:underline">Back to sign in</Link></p></section></main>;
+}

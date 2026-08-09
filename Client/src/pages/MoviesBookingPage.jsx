@@ -45,6 +45,10 @@ const MoviesBookingPage = () => {
                                 className="absolute inset-0 w-full h-full object-cover"
                                 src={moviesDetails.posterUrl}
                                 alt={moviesDetails.title}
+                                onError={(event) => {
+                                    event.currentTarget.onerror = null;
+                                    event.currentTarget.src = "/movie-placeholder.svg";
+                                }}
                             />
                         </div>
                     </div>

@@ -1,23 +1,26 @@
-import React, { Suspense } from "react";
+import React, { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import HomeLayout from "./components/layout/HomeLayout.jsx";
 import ErrorPage from "./pages/ErrorPage.jsx";
-import HomePage from "./pages/HomePage.jsx";
-import AccountPage from "./pages/AccountPage.jsx";
-import MoviesPage from "./pages/MoviesPage.jsx";
-import TicketPage from "./pages/TicketPage.jsx";
-import LoginPage from "./pages/LoginPage.jsx";
-import RegisterPage from "./pages/RegisterPage.jsx";
-import CheckYourEmail from "./components/UI/CheckYourEmail.jsx";
-import VerifiedSuccess from "./components/UI/VerifiedSuccess.jsx";
-import EmailforOTP from "./pages/EmailforOTP.jsx";
-import EnterOTP from "./pages/EnterOTP.jsx";
-import PasswordReset from "./pages/PasswordReset.jsx";
-import AdminPanel from "./pages/AdminPanel.jsx";
-import MoviesBookingPage from "./pages/MoviesBookingPage.jsx";
-import TicketBookingPage from "./pages/TicketBookingPage.jsx";
-import SelectSeats from "./components/UI/SelectSeats.jsx";
+import RouteFallback from "./components/UI/RouteFallback.jsx";
+const HomePage = lazy(() => import("./pages/HomePage.jsx"));
+const AccountPage = lazy(() => import("./pages/AccountPage.jsx"));
+const MoviesPage = lazy(() => import("./pages/MoviesPage.jsx"));
+const TicketPage = lazy(() => import("./pages/TicketPage.jsx"));
+const LoginPage = lazy(() => import("./pages/LoginPage.jsx"));
+const RegisterPage = lazy(() => import("./pages/RegisterPage.jsx"));
+const CheckYourEmail = lazy(() => import("./components/UI/CheckYourEmail.jsx"));
+const VerifiedSuccess = lazy(() => import("./components/UI/VerifiedSuccess.jsx"));
+const EmailforOTP = lazy(() => import("./pages/EmailforOTP.jsx"));
+const EnterOTP = lazy(() => import("./pages/EnterOTP.jsx"));
+const PasswordReset = lazy(() => import("./pages/PasswordReset.jsx"));
+const AdminPanel = lazy(() => import("./pages/AdminPanel.jsx"));
+const MoviesBookingPage = lazy(() => import("./pages/MoviesBookingPage.jsx"));
+const TicketBookingPage = lazy(() => import("./pages/TicketBookingPage.jsx"));
+const DiscoverPage = lazy(() => import("./pages/DiscoverPage.jsx"));
+const MockSeatSelectionPage = lazy(() => import("./pages/MockSeatSelectionPage.jsx"));
+const SelectSeats = lazy(() => import("./components/UI/SelectSeats.jsx"));
 import { getAllMovie, getMovieById, getTheatersByMovie } from "./api/user.api.js";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -32,9 +35,11 @@ function App() {
         { path: "/", element: <HomePage />, loader: getAllMovie },
         { path: "/account", element: <AccountPage /> },
         { path: "/movies/book-tickets/:id/:theaterId/:ScreenId/:showId", element: <SelectSeats /> },
+        { path: "/movies/book-tickets/:id/mock/:showId", element: <MockSeatSelectionPage /> },
         { path: "/movies/book-tickets/:id", element: <TicketBookingPage />, loader: getTheatersByMovie },
         { path: "/movies/:id", element: <MoviesBookingPage />, loader: getMovieById },
         { path: "/movies", element: <MoviesPage />, loader: getAllMovie },
+        { path: "/discover", element: <DiscoverPage /> },
         { path: "/tickets", element: <TicketPage /> },
         { path: "/admin", element: <AdminPanel /> },
         { path: "/checkmail", element: <CheckYourEmail /> },
@@ -50,7 +55,7 @@ function App() {
 
   return (
     <AuthProvider>
-      <Suspense fallback={<div className="w-screen h-screen flex items-center justify-center"><span className="text-dark-accent text-2xl font-bold">Loading...</span></div>}>
+      <Suspense fallback={<RouteFallback />}>
         <RouterProvider router={router} />
       </Suspense>
       <ToastContainer

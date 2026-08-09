@@ -1,23 +1,4 @@
-import { useNavigate } from 'react-router-dom'
-
-const VerifiedSuccess = () => {
-
-    const navigate = useNavigate()
-
-    const handleLogIN = () => {
-        navigate('/login')
-    }
-    return (
-        <div className="flex flex-col items-center justify-center text-dark-text min-h-screen bg-dark-primary">
-            <div className="text-center">
-                <h1 className="text-4xl font-bold text-green-500 mb-4">✔ Verified Successfully!</h1>
-                <p className="text-lg">You have been successfully verified. Redirecting to the Log In </p>
-            </div>
-            <button onClick={handleLogIN} className="mt-6 px-6 py-2 bg-dark-accent text-white cursor-pointer font-semibold rounded hover:bg-blue-600 transition">
-                Log In Now
-            </button>
-        </div>
-    )
-}
-
-export default VerifiedSuccess
+import { Link } from "react-router-dom";
+import { FaCheckCircle } from "react-icons/fa";
+const VerifiedSuccess = () => <main className="flex min-h-screen items-center justify-center bg-dark-primary px-4 text-dark-text"><section className="max-w-md rounded-3xl border border-green-400/20 bg-dark-secondary/30 p-10 text-center shadow-2xl"><FaCheckCircle className="mx-auto text-5xl text-green-400" /><p className="mt-7 text-sm font-bold uppercase tracking-[.18em] text-green-400">Email verified</p><h1 className="mt-2 text-3xl font-black">You’re all set!</h1><p className="mt-4 leading-7 text-dark-text/65">Your account is active. Sign in to begin booking your next movie.</p><Link to="/login" className="mt-7 block rounded-xl bg-dark-accent py-3.5 font-bold">Sign in now</Link></section></main>;
+export default VerifiedSuccess;

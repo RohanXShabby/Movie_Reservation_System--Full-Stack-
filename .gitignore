@@ -1,0 +1,7 @@
+# Python recommendation service
+ML/.venv/
+ML/__pycache__/
+ML/artifacts/
+
+# Client build output
+Client/dist/

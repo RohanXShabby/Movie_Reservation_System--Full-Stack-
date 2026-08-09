@@ -2,6 +2,7 @@ import axiosInstance from "../../Services/axiosInstance";
 import { useEffect, useState } from "react";
 import { Link, useLoaderData } from "react-router-dom";
 import MovieCard from "./MovieCard";
+import { Skeleton } from "boneyard-js/react";
 
 const MovieContainer = ({ filter = "all", searchQuery = "", limit }) => {
     const Data = useLoaderData();
@@ -53,20 +54,6 @@ const MovieContainer = ({ filter = "all", searchQuery = "", limit }) => {
         }
     }, [Data, filter, searchQuery, limit]);
 
-    if (loading) {
-        return (
-            <div className="grid grid-cols-1 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 gap-8 py-12 px-[5vw]">
-                {[1, 2, 3, 4].map((n) => (
-                    <div key={n} className="animate-pulse">
-                        <div className="bg-dark-secondary rounded-lg h-[400px] mb-4"></div>
-                        <div className="h-4 bg-dark-secondary rounded w-3/4 mb-2"></div>
-                        <div className="h-4 bg-dark-secondary rounded w-1/2"></div>
-                    </div>
-                ))}
-            </div>
-        );
-    }
-
     if (error) {
         return (
             <div className="text-center py-12">
@@ -81,7 +68,7 @@ const MovieContainer = ({ filter = "all", searchQuery = "", limit }) => {
         );
     }
 
-    if (!movies || movies.length === 0) {
+    if (!loading && (!movies || movies.length === 0)) {
         return (
             <div className="text-center py-12">
                 <p className="text-gray-400 text-lg">
@@ -94,6 +81,7 @@ const MovieContainer = ({ filter = "all", searchQuery = "", limit }) => {
     }
 
     return (
+        <Skeleton name="movie-grid" loading={loading}>
         <div className="grid grid-cols-1 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 gap-8">
             {movies.map((movie) => (
                 <Link to={`/movies/${movie._id}`} key={movie._id}>
@@ -107,6 +95,7 @@ const MovieContainer = ({ filter = "all", searchQuery = "", limit }) => {
                 </Link>
             ))}
         </div>
+        </Skeleton>
     );
 }
 

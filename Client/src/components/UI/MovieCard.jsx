@@ -8,6 +8,10 @@ const MovieCard = ({ posterUrl, title, description, genre, rating = "N/A" }) => 
                     src={posterUrl}
                     alt={title}
                     loading="lazy"
+                    onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src = "/movie-placeholder.svg";
+                    }}
                 />
                 <div className="absolute top-2 right-2 bg-dark-accent text-white px-2 py-1 rounded-full text-sm font-semibold">
                     ★ {rating}

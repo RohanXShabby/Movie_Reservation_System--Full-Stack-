@@ -251,6 +251,7 @@ const AdminPanel = () => {
     const [moviePoster, setMoviePoster] = useState(``);
     const [isEdit, setIsEdit] = useState(false);
     const [movieForm, setMovieForm] = useState({
+        tmdbId: '',
         title: '',
         genre: [],
         language: [],
@@ -262,6 +263,10 @@ const AdminPanel = () => {
         rating: '',
         cast: [],
         director: '',
+        keywords: [],
+        voteAverage: '',
+        popularity: '',
+        voteCount: '',
     });
 
     const [loading, setLoading] = useState(false);
@@ -284,7 +289,7 @@ const AdminPanel = () => {
         const { name, value } = e.target;
         setMovieForm((prev) => ({
             ...prev,
-            [name]: ['cast', 'genre', 'language', 'trailerUrl'].includes(name)
+            [name]: ['cast', 'genre', 'language', 'trailerUrl', 'keywords'].includes(name)
                 ? value.split(',')
                 : value
         }));
@@ -292,6 +297,7 @@ const AdminPanel = () => {
 
     const resetForm = () => {
         setMovieForm({
+            tmdbId: '',
             title: '',
             genre: [],
             language: [],
@@ -303,6 +309,10 @@ const AdminPanel = () => {
             rating: '',
             cast: [],
             director: '',
+            keywords: [],
+            voteAverage: '',
+            popularity: '',
+            voteCount: '',
         });
         setMoviePoster('');
         setIsEdit(false);
@@ -456,6 +466,10 @@ const AdminPanel = () => {
                                         <input type="text" name="title" value={movieForm.title} onChange={handleMovieFormChange} className="w-full bg-dark-primary p-2 rounded border border-gray-600" required />
                                     </div>
                                     <div>
+                                        <label className="block mb-1">TMDB ID <span className="text-gray-400">(recommended)</span></label>
+                                        <input type="number" min="1" name="tmdbId" value={movieForm.tmdbId || ''} onChange={handleMovieFormChange} placeholder="e.g. 27205" className="w-full bg-dark-primary p-2 rounded border border-gray-600" />
+                                    </div>
+                                    <div>
                                         <label className="block mb-1">Genre (comma separated)</label>
                                         <input type="text" name="genre" value={movieForm.genre.join(',')} onChange={handleMovieFormChange} className="w-full bg-dark-primary p-2 rounded border border-gray-600" required />
                                     </div>
@@ -489,9 +503,17 @@ const AdminPanel = () => {
                                             <option value="18+">18+</option>
                                         </select>
                                     </div>
+                                    <div>
+                                        <label className="block mb-1">TMDB vote average <span className="text-gray-400">(0–10)</span></label>
+                                        <input type="number" name="voteAverage" min="0" max="10" step="0.1" value={movieForm.voteAverage || ''} onChange={handleMovieFormChange} className="w-full bg-dark-primary p-2 rounded border border-gray-600" />
+                                    </div>
                                     <div className="col-span-2">
                                         <label className="block mb-1">Cast (comma separated)</label>
                                         <input type="text" name="cast" value={movieForm.cast.join(',')} onChange={handleMovieFormChange} className="w-full bg-dark-primary p-2 rounded border border-gray-600" />
+                                    </div>
+                                    <div className="col-span-2">
+                                        <label className="block mb-1">Recommendation keywords <span className="text-gray-400">(comma separated)</span></label>
+                                        <input type="text" name="keywords" value={(movieForm.keywords || []).join(',')} onChange={handleMovieFormChange} placeholder="space travel, artificial intelligence, dystopia" className="w-full bg-dark-primary p-2 rounded border border-gray-600" />
                                     </div>
                                     <div>
                                         <label className="block mb-1">Director</label>

@@ -1,95 +1,10 @@
-import React, { useState } from "react";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { FaArrowRight, FaShieldAlt } from "react-icons/fa";
 import axiosInstance from "../Services/axiosInstance";
 
-const EnterOTP = () => {
-  const [otp, setOtp] = useState();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-  const [mail, setMail] = useState("");
-
-  const navigate = useNavigate();
-
-  const handleChange = (e) => {
-    const value = e.target.value;
-    if (value.length <= 4 && /^[0-9]*$/.test(value)) {
-      setOtp(value);
-      setError("");
-      setSuccess("");
-    }
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (otp.length !== 4) {
-      setError("Please enter a valid 4-digit OTP.");
-      return;
-    }
-
-    try {
-      setLoading(true);
-      setError("");
-      const email = sessionStorage.getItem("email");
-      if (!email) {
-        setError("Email not found in session. Please log in again.");
-        setLoading(false);
-        return;
-      }
-      setMail(email);
-
-      const res = await axiosInstance.post("/verify-otp", {
-        otp,
-        email,
-      });
-      navigate("/password-reset");
-      setSuccess("OTP Verified Successfully");
-    } catch (err) {
-      setError(err.response?.data?.message || "Invalid OTP. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className='min-h-screen flex items-center justify-center bg-dark-primary text-dark-text px-4 py-10'>
-      <div className='w-full max-w-md bg-dark-secondary rounded-xl shadow-lg p-8'>
-        <h2 className='text-2xl font-bold mb-6 text-center'>
-          <span className='text-dark-accent'>OTP</span> Verification
-        </h2>
-
-        <form onSubmit={handleSubmit} className='space-y-4'>
-          {/* OTP Input */}
-          <div>
-            <label className='block text-dark-text mb-1'>Enter OTP</label>
-            <input
-              type='text'
-              maxLength={4}
-              value={otp}
-              onChange={handleChange}
-              placeholder='Enter 4-digit OTP'
-              className='w-full px-4 py-2 rounded-lg bg-dark-primary text-dark-text border border-dark-accent focus:outline-none focus:ring-2 focus:ring-dark-accent text-center'
-            />
-          </div>
-
-          {/* Error/Success Messages */}
-          {error && <p className='text-sm text-red-500'>{error}</p>}
-          {success && <p className='text-sm text-green-400'>{success}</p>}
-
-          {/* Submit Button */}
-          <button
-            type='submit'
-            disabled={loading}
-            className='w-full bg-[#F05454] text-dark-text font-semibold py-2 rounded-lg hover:bg-[#d94343] transition duration-300 disabled:opacity-50'
-          >
-            {loading ? "Verifying OTP..." : "Verify OTP"}
-          </button>
-        </form>
-      </div>
-    </div>
-  );
-};
-
-export default EnterOTP;
+export default function EnterOTP() {
+  const [otp, setOtp] = useState(""); const [error, setError] = useState(""); const [loading, setLoading] = useState(false); const navigate = useNavigate(); const email = sessionStorage.getItem("email");
+  const submit = async (event) => { event.preventDefault(); if (otp.length !== 4) return setError("Enter the four-digit code from your email."); if (!email) return navigate("/emailforotp"); setLoading(true); setError(""); try { await axiosInstance.post("/verify-otp", { otp, email }); navigate("/password-reset"); } catch (requestError) { setError(requestError.response?.data?.message || "That code is invalid or has expired."); } finally { setLoading(false); } };
+  return <main className="min-h-screen bg-dark-primary px-4 py-10 text-dark-text"><section className="mx-auto mt-8 max-w-md rounded-3xl border border-white/10 bg-dark-secondary/30 p-7 text-center shadow-2xl sm:p-10"><div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-dark-accent"><FaShieldAlt /></div><p className="mt-7 text-sm font-bold uppercase tracking-[.18em] text-dark-accent">Verify your email</p><h1 className="mt-2 text-3xl font-black">Enter your code</h1><p className="mt-3 text-sm leading-6 text-dark-text/60">We sent a four-digit code to <span className="font-semibold text-dark-text">{email || "your email"}</span>.</p><form onSubmit={submit} className="mt-8"><input required inputMode="numeric" autoComplete="one-time-code" maxLength={4} value={otp} onChange={event => { const value = event.target.value.replace(/\D/g, ""); setOtp(value); setError(""); }} placeholder="0000" className="w-full rounded-xl border border-white/10 bg-dark-primary px-4 py-4 text-center text-3xl font-bold tracking-[.55em] outline-none focus:border-dark-accent focus:ring-2 focus:ring-dark-accent/20" />{error && <p role="alert" className="mt-4 rounded-xl bg-red-500/10 p-3 text-left text-sm text-red-200">{error}</p>}<button disabled={loading} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-dark-accent py-3.5 font-bold disabled:opacity-50">{loading ? "Verifying…" : <>Verify code <FaArrowRight /></>}</button></form><p className="mt-7 text-sm text-dark-text/65">Didn’t receive it? <Link to="/emailforotp" className="font-bold text-dark-accent hover:underline">Send another code</Link></p></section></main>;
+}

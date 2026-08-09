@@ -1,172 +1,23 @@
-import React, { useState } from "react";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { FaArrowRight, FaEnvelope, FaEye, FaEyeSlash, FaLock, FaUserPlus } from "react-icons/fa";
 import axiosInstance from "../Services/axiosInstance";
 
 const RegisterPage = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-  });
-
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
-
-  const validatePassword = (password) => {
-    const minLength = password.length >= 8;
-    const hasUpperCase = /[A-Z]/.test(password);
-    const hasNumber = /\d/.test(password);
-    const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
-
-    const errors = [];
-    if (!minLength) errors.push("Password must be at least 8 characters");
-    if (!hasUpperCase) errors.push("Password must contain an uppercase letter");
-    if (!hasNumber) errors.push("Password must contain a number");
-    if (!hasSpecialChar)
-      errors.push("Password must contain a special character");
-
-    return {
-      isValid: minLength && hasUpperCase && hasNumber && hasSpecialChar,
-      errors: errors,
-    };
+  const [formData, setFormData] = useState({ name: "", email: "", password: "" });
+  const [error, setError] = useState(""); const [loading, setLoading] = useState(false); const [showPassword, setShowPassword] = useState(false);
+  const passwordValid = (password) => password.length >= 8 && /[A-Z]/.test(password) && /\d/.test(password) && /[!@#$%^&*(),.?":{}|<>]/.test(password);
+  const updateField = (event) => { setFormData({ ...formData, [event.target.name]: event.target.value }); setError(""); };
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!passwordValid(formData.password)) return setError("Use 8+ characters with an uppercase letter, number and special character.");
+    setLoading(true);
+    try { await axiosInstance.post("/register", formData); navigate("/checkmail"); }
+    catch (requestError) { setError(requestError.response?.data?.message?.includes("duplicate key") ? "An account already uses this email. Please sign in instead." : requestError.response?.data?.message || "Registration failed. Please try again."); }
+    finally { setLoading(false); }
   };
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-    setError("");
-    setSuccess("");
-
-    if (e.target.name === "password") {
-      const validation = validatePassword(e.target.value);
-      if (!validation.isValid) {
-        setError(validation.errors.join("\n"));
-      }
-    }
-  };
-
-  const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const { name, email, password } = formData;
-
-    if (!name || !email || !password) {
-      setError("All fields are required.");
-      return;
-    }
-
-    if (!validatePassword(password).isValid) {
-      setError("Password must be 8+ chars, include 1 uppercase & 1 number.");
-      return;
-    }
-
-    try {
-      setLoading(true);
-      setError("");
-      const response = await axiosInstance.post("/register", {
-        name,
-        email,
-        password,
-      });
-
-      setSuccess("Registration successful!");
-      setFormData({ name: "", email: "", password: "" });
-      navigate("/checkmail");
-    } catch (err) {
-      console.log(err);
-      const errorMsg = err.response?.data?.message;
-      if (errorMsg.includes("duplicate key")) {
-        return setError(
-          "Email already exist!. \n Try again with different Email or log in to exixting account",
-        );
-      }
-      setError(errorMsg || "Registration failed.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className='min-h-screen flex items-center justify-center bg-dark-primary text-dark-text px-4 py-10'>
-      <div className='w-full max-w-md bg-dark-secondary rounded-xl shadow-lg p-8'>
-        <h2 className='text-2xl font-bold  mb-6 text-center'>
-          Register to <span className='text-dark-accent'> MovieSquare</span>{" "}
-        </h2>
-
-        <form onSubmit={handleSubmit} className='space-y-4'>
-          {/* Name */}
-          <div>
-            <label className='block text-dark-text mb-1'>Name</label>
-            <input
-              type='text'
-              name='name'
-              value={formData.name}
-              onChange={handleChange}
-              placeholder='Enter your name'
-              className='w-full px-4 py-2 rounded-lg bg-dark-primary text-dark-text border border-dark-accent focus:outline-none focus:ring-2 focus:ring-[#F05454]'
-            />
-          </div>
-
-          {/* Email */}
-          <div>
-            <label className='block text-dark-text mb-1'>Email</label>
-            <input
-              type='email'
-              name='email'
-              value={formData.email}
-              onChange={handleChange}
-              placeholder='Enter your email'
-              className='w-full px-4 py-2 rounded-lg bg-dark-primary text-dark-text border border-dark-accent focus:outline-none focus:ring-2 focus:ring-[#F05454]'
-            />
-          </div>
-
-          {/* Password */}
-          <div>
-            <label className='block text-dark-text mb-1'>Password</label>
-            <div className='relative'>
-              <input
-                type={showPassword ? "text" : "password"}
-                name='password'
-                value={formData.password}
-                onChange={handleChange}
-                placeholder='Enter your password'
-                className='w-full px-4 py-2 rounded-lg bg-dark-primary text-dark-text border border-dark-accent focus:outline-none focus:ring-2 focus:ring-[#F05454]'
-              />
-              <button
-                type='button'
-                onClick={togglePasswordVisibility}
-                className='absolute right-3 top-1/2 -translate-y-1/2 text-dark-accent'
-              >
-                {showPassword ? <FaEyeSlash /> : <FaEye />}
-              </button>
-            </div>
-          </div>
-
-          {/* Error or Success */}
-          {error && (
-            <p className='text-sm whitespace-pre-line text-red-500'>{error}</p>
-          )}
-          {success && <p className='text-sm text-green-400'>{success}</p>}
-
-          {/* Submit */}
-          <button
-            type='submit'
-            disabled={loading}
-            className='w-full bg-dark-accent cursor-pointer text-dark-text font-semibold py-2 rounded-lg hover:bg-dark-accent/80 transition duration-300 disabled:opacity-50'
-          >
-            {loading ? "Registering..." : "Register"}
-          </button>
-        </form>
-      </div>
-    </div>
-  );
+  return <main className="min-h-screen bg-dark-primary px-4 py-8 text-dark-text md:py-12"><div className="mx-auto flex min-h-[620px] max-w-xl items-center rounded-3xl border border-white/10 bg-dark-secondary/30 p-6 shadow-2xl sm:p-12"><div className="w-full"><div className="flex h-12 w-12 items-center justify-center rounded-xl bg-dark-accent text-xl"><FaUserPlus /></div><p className="mt-7 text-sm font-bold uppercase tracking-[.18em] text-dark-accent">Join Movie Square</p><h1 className="mt-2 text-3xl font-black sm:text-4xl">Create your account</h1><p className="mt-3 text-sm text-dark-text/60">Save bookings, select seats faster and never lose a ticket.</p><form onSubmit={handleSubmit} className="mt-8 space-y-5"><label className="block text-sm font-semibold">Full name<input required type="text" name="name" autoComplete="name" value={formData.name} onChange={updateField} placeholder="Your name" className="mt-2 w-full rounded-xl border border-white/10 bg-dark-primary px-4 py-3 outline-none transition focus:border-dark-accent focus:ring-2 focus:ring-dark-accent/20" /></label><label className="block text-sm font-semibold">Email address<div className="relative mt-2"><FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-text/45" /><input required type="email" name="email" autoComplete="email" value={formData.email} onChange={updateField} placeholder="you@example.com" className="w-full rounded-xl border border-white/10 bg-dark-primary py-3 pl-11 pr-4 outline-none transition focus:border-dark-accent focus:ring-2 focus:ring-dark-accent/20" /></div></label><label className="block text-sm font-semibold">Password<div className="relative mt-2"><FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-dark-text/45" /><input required type={showPassword ? "text" : "password"} name="password" autoComplete="new-password" value={formData.password} onChange={updateField} placeholder="Create a strong password" className="w-full rounded-xl border border-white/10 bg-dark-primary py-3 pl-11 pr-12 outline-none transition focus:border-dark-accent focus:ring-2 focus:ring-dark-accent/20" /><button type="button" aria-label="Show or hide password" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-dark-text/60 hover:text-dark-accent">{showPassword ? <FaEyeSlash /> : <FaEye />}</button></div><span className="mt-2 block text-xs font-normal text-dark-text/50">8+ characters, uppercase, number and special character.</span></label>{error && <p role="alert" className="rounded-xl border border-red-400/30 bg-red-500/10 p-3 text-sm text-red-200">{error}</p>}<button disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-dark-accent py-3.5 font-bold transition hover:bg-dark-accent/85 disabled:opacity-50">{loading ? "Creating account…" : <>Create account <FaArrowRight /></>}</button></form><p className="mt-8 text-center text-sm text-dark-text/65">Already have an account? <Link to="/login" className="font-bold text-dark-accent hover:underline">Sign in</Link></p></div></div></main>;
 };
 
 export default RegisterPage;

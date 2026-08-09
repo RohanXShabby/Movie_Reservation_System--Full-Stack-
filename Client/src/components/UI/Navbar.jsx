@@ -15,6 +15,7 @@ const Navbar = () => {
   const navlinks = [
     { path: "/", name: "Home" },
     { path: "movies", name: "Movies" },
+    { path: "discover", name: "Discover" },
     { path: "tickets", name: "Tickets" },
     ...(isAdmin ? [{ path: "admin", name: "Admin Dashboard" }] : [])
   ];

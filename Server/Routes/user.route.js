@@ -2,6 +2,7 @@ import { Router } from "express";
 import { initialController, registerController, verifyEmailController, userLoginController, otpController, passwordResetController, verifyOtpController, getAllMovieController, getSingleMovieController, getUserBookings } from "../Controllers/user.controller.js";
 import { asyncHandler } from "../Utils/asyncHandler.js";
 import { authCheck } from "../Middleware/auth.middleware.js";
+import { getMovieRecommendationsController } from '../Controllers/recommendation.controller.js';
 
 
 
@@ -27,5 +28,7 @@ router.post('/userlogin', asyncHandler(userLoginController))
 router.get('/get-movies', asyncHandler(getAllMovieController))
 
 router.get('/movies/:id', asyncHandler(getSingleMovieController))
+
+router.get('/movies/:movieId/recommendations', asyncHandler(getMovieRecommendationsController))
 
 router.get('/user/bookings', authCheck, asyncHandler(getUserBookings))

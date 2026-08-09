@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "nodemon server.js",
+    "import:tmdb": "node scripts/importTmdbMovies.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

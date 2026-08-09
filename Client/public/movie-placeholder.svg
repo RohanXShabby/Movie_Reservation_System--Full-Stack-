@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 750" role="img" aria-labelledby="title desc">
+  <title id="title">Movie poster unavailable</title>
+  <desc id="desc">A Movie Square placeholder poster</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#30475e"/>
+      <stop offset="1" stop-color="#222831"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="750" fill="url(#bg)"/>
+  <rect x="42" y="42" width="416" height="666" rx="24" fill="none" stroke="#f05454" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M145 274h210v150H145zM145 274l38-58h134l38 58M190 216l32 58m55-58-32 58" fill="none" stroke="#eee" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="250" cy="349" r="34" fill="#f05454"/>
+  <path d="m240 329 31 20-31 20z" fill="#eee"/>
+  <text x="250" y="505" fill="#eee" font-family="Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">MOVIE SQUARE</text>
+  <text x="250" y="544" fill="#b8c1cc" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Poster coming soon</text>
+</svg>

@@ -1,23 +1,4 @@
-const CheckYourEmail = () => {
-    const handleClick = () => {
-        window.open('https://mail.google.com');
-    };
-    return (
-        <div className=' bg-dark-primary w-screen h-screen flex items-center justify-center ' >
-            <div className="text-center flex flex-col gap-8 text-dark-text w-150 ">
-                <h2 className="text-2xl bg-dark-accent text-dark-secondary rounded-lg py-2 font-extrabold">Check Your Email</h2>
-                <p className="text-base mt-4">
-                    Please check your email for verification. If you don't see the email, check your spam folder or try to Register again.
-                </p>
-                <button
-                    onClick={handleClick}
-                    className="px-4 py-2 cursor-pointer bg-dark-accent text-dark-text font-semibold rounded-lg hover:bg-dark-accent hover:-translate-y-0.5 shadow-dark-accent hover:drop-shadow-xl hover:text-dark-primary duration-150 transition"
-                >
-                    Open Gmail Inbox
-                </button>
-            </div>
-        </div>
-    )
-}
-
-export default CheckYourEmail
+import { Link } from "react-router-dom";
+import { FaEnvelopeOpenText } from "react-icons/fa";
+const CheckYourEmail = () => <main className="flex min-h-screen items-center justify-center bg-dark-primary px-4 text-dark-text"><section className="max-w-md rounded-3xl border border-white/10 bg-dark-secondary/30 p-10 text-center shadow-2xl"><FaEnvelopeOpenText className="mx-auto text-5xl text-dark-accent" /><p className="mt-7 text-sm font-bold uppercase tracking-[.18em] text-dark-accent">One more step</p><h1 className="mt-2 text-3xl font-black">Check your inbox</h1><p className="mt-4 leading-7 text-dark-text/65">We sent a verification link to your email. Open it to activate your Movie Square account. Check spam if it isn’t visible.</p><a href="https://mail.google.com" target="_blank" rel="noreferrer" className="mt-7 block rounded-xl bg-dark-accent py-3.5 font-bold">Open Gmail</a><Link to="/login" className="mt-5 inline-block text-sm font-semibold text-dark-accent hover:underline">Back to sign in</Link></section></main>;
+export default CheckYourEmail;

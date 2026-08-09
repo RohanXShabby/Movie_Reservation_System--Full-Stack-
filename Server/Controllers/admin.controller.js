@@ -1,14 +1,36 @@
 import { movieModel } from '../Models/movie.model.js'
 import { User } from '../Models/user.model.js'
 
+const arrayFields = new Set(['genre', 'language', 'cast', 'trailerUrl', 'keywords']);
+const numericFields = new Set(['tmdbId', 'duration', 'voteAverage', 'popularity', 'voteCount']);
+const movieFields = new Set(['tmdbId', 'title', 'genre', 'language', 'duration', 'releaseDate', 'rating', 'cast', 'director', 'posterUrl', 'trailerUrl', 'description', 'keywords', 'voteAverage', 'popularity', 'voteCount']);
+
+const normalizeMoviePayload = (payload) => Object.fromEntries(
+    Object.entries(payload)
+        .filter(([field]) => movieFields.has(field))
+        .map(([field, value]) => {
+            if (arrayFields.has(field)) {
+                const items = Array.isArray(value) ? value : String(value ?? '').split(',');
+                return [field, items.map(item => String(item).trim()).filter(Boolean)];
+            }
+            if (numericFields.has(field) && value !== '' && value !== undefined && value !== null) {
+                return [field, Number(value)];
+            }
+            return [field, typeof value === 'string' ? value.trim() : value];
+        })
+);
+
 export const addMovieController = async (request, response, next) => {
-    const movieDetails = request.body;
+    const movieDetails = normalizeMoviePayload(request.body);
 
     const requiredFields = [
         "title", "genre", "language", "duration", "releaseDate",
         "rating", "cast", "director", "posterUrl", "trailerUrl", "description"
     ];
-    const missingFields = requiredFields.filter(field => !movieDetails[field]);
+    const missingFields = requiredFields.filter(field =>
+        movieDetails[field] === undefined || movieDetails[field] === null || movieDetails[field] === '' ||
+        (Array.isArray(movieDetails[field]) && movieDetails[field].length === 0)
+    );
     if (missingFields.length > 0) {
         return response.status(400).json({
             success: false,
@@ -60,9 +82,9 @@ export const deleteMovieController = async (request, response, next) => {
 
 export const updateMovieController = async (request, response, next) => {
     const { id } = request.params;
-    const updates = request.body;
+    const updates = normalizeMoviePayload(request.body);
 
-    const movie = await movieModel.findByIdAndUpdate(id, updates, { new: true });
+    const movie = await movieModel.findByIdAndUpdate(id, updates, { new: true, runValidators: true });
     if (!movie) {
         return response.status(404).json({
             success: false,

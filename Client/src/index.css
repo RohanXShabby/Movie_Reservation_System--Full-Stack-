@@ -86,3 +86,18 @@ input[type="number"]::-webkit-outer-spin-button {
     animation: fadeInOut 3s ease-in-out forwards;
   }
 }
+
+.discover-hero {
+  background: radial-gradient(circle at 85% 15%, rgba(240, 84, 84, .30), transparent 27%),
+    radial-gradient(circle at 10% 100%, rgba(48, 71, 94, .85), transparent 45%), #222831;
+}
+
+.recommendation-card {
+  transition: transform .22s ease, border-color .22s ease, background .22s ease;
+}
+
+.recommendation-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(240, 84, 84, .72);
+  background: rgba(48, 71, 94, .55);
+}
